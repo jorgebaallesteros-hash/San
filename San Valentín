@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín?</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+}
+
+.envelope {
+    width: 340px;
+    height: 220px;
+    background: #c0392b;
+    position: relative;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-top: 110px solid #e74c3c;
+    transform-origin: top;
+    animation: open 2s forwards;
+    z-index: 3;
+}
+
+@keyframes open {
+    to { transform: rotateX(180deg); }
+}
+
+.letter {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 320px;
+    height: 200px;
+    background: #fff;
+    padding: 15px;
+    box-sizing: border-box;
+    text-align: center;
+    transform: translateY(80px);
+    animation: slide 2s forwards 1s;
+    z-index: 2;
+}
+
+@keyframes slide {
+    to { transform: translateY(-130px); }
+}
+
+h1 {
+    color: #c0392b;
+    font-size: 18px;
+}
+
+.flags {
+    font-size: 26px;
+    margin: 8px 0;
+}
+
+.question {
+    font-size: 16px;
+    font-weight: bold;
+    color: #e74c3c;
+    margin: 10px 0;
+}
+
+.buttons button {
+    margin: 5px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #ccc;
+}
+
+#response {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #c0392b;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 5s infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-600px); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/02/audio_5c3c46c3d7.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope">
+    <div class="letter">
+        <h1>💌 Carta de San Valentín 💌</h1>
+        <div class="flags">🇪🇸 ❤️ 🇻🇪</div>
+        <p>
+            Desde donde se unen dos corazones<br>
+            nace esta carta solo para ti.
+        </p>
+        <div class="question">¿Quieres ser mi San Valentín? 💖</div>
+
+        <div class="buttons">
+            <button class="yes" onclick="yes()">Sí 💕</button>
+            <button class="no" onclick="no()">No 🙈</button>
+        </div>
+
+        <div id="response"></div>
+
+        <p><strong>Con cariño,<br>[Tu nombre]</strong></p>
+    </div>
+</div>
+
+<script>
+function yes() {
+    document.getElementById("response").innerHTML =
+    "💘 Sabía que dirías que sí 😍<br>¡Te quiero mucho!";
+}
+
+function no() {
+    document.getElementById("response").innerHTML =
+    "😢 Está bien… pero mi corazón seguirá intentándolo 💔";
+}
+
+function heart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.top = "100vh";
+    h.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+}
+
+setInterval(heart, 400);
+</script>
+
+</body>
+</html>
